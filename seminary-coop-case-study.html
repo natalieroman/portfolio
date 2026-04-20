@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seminary Co-op & 57th Street Books Case Study</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #7c7c7c;
+    --rule: #96928a;
+    --accent: #8b3a3a;
+    --bg: #faf8f5;
+    --card: #fff;
+    --tag-bg: #ede9e0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 17px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    border-bottom: 1px solid var(--rule);
+    padding: 3.5rem 0 3rem;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+  }
+
+  h1 {
+    font-family: "Literata", serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    letter-spacing: -3px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+    color: var(--ink);
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 600px;
+    margin-bottom: 2rem;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    background: var(--tag-bg);
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 0.35rem 0.75rem;
+    border-radius: 2px;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2rem 5rem;
+  }
+
+  /* ── STAT STRIP ── */
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin: 3rem 0;
+  }
+
+  .stat {
+    background: var(--card);
+    padding: 1.75rem 1.5rem;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: "Literata", serif;
+    font-size: 2.4rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  /* ── SECTION ── */
+  section {
+    margin-top: 3.5rem;
+  }
+
+  h2 {
+    font-family: "Literata", serif;
+    font-size: 1.55rem;
+    letter-spacing: -1px;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  h3 {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin: 2rem 0 0.6rem;
+  }
+
+  p {
+    margin-bottom: 1rem;
+    color: #2d2d2d;
+  }
+
+  p:last-child { margin-bottom: 0; }
+
+  /* ── FINDING CARDS ── */
+  .finding-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .finding-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    padding: 1.25rem 1.4rem;
+  }
+
+  .finding-card .label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .finding-card p {
+    font-size: 0.95rem;
+    margin: 0;
+  }
+
+  /* ── PROCESS STEPS ── */
+  .process-steps {
+    margin-top: 1.25rem;
+    counter-reset: step;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-num {
+    font-family: "Literata", serif;
+    font-size: 1.5rem;
+    color: var(--rule);
+    line-height: 1.3;
+    font-style: italic;
+  }
+
+  .step-body .step-title {
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin-bottom: 0.35rem;
+    color: var(--ink);
+  }
+
+  .step-body p {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* ── ITERATION TABLE ── */
+  .iteration-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  .iteration-table th {
+    text-align: left;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    border-bottom: 1px solid var(--rule);
+    padding: 0.5rem 0.75rem 0.6rem;
+  }
+
+  .iteration-table td {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--tag-bg);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .iteration-table tr:last-child td { border-bottom: none; }
+
+  .iteration-table td:first-child {
+    font-weight: 500;
+    white-space: nowrap;
+    color: var(--accent);
+    font-size: 0.85rem;
+  }
+
+  .strike {
+    color: var(--muted);
+    text-decoration: line-through;
+    font-style: italic;
+  }
+
+  .arrow {
+    color: var(--rule);
+    margin: 0 0.3rem;
+  }
+
+  /* ── OUTCOME BLOCK ── */
+  .outcome-block {
+    background: var(--ink);
+    color: #f0ece3;
+    padding: 2.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .outcome-block h3 {
+    color: #c4a882;
+    margin-top: 0;
+  }
+
+  .outcome-block p {
+    color: #ccc8bf;
+    font-size: 0.95rem;
+  }
+
+  .outcome-list {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+  }
+
+  .outcome-list li {
+    font-size: 0.95rem;
+    color: #ccc8bf;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #333;
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+
+  .outcome-list li:last-child { border-bottom: none; }
+
+  .outcome-list li::before {
+    content: "→";
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* ── REFLECTION ── */
+  .reflection {
+    background: var(--card);
+    border-left: 3px solid var(--accent);
+    padding: 1.5rem 1.75rem;
+    margin-top: 1.25rem;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 560px) {
+    .finding-grid { grid-template-columns: 1fr; }
+    .stat-strip { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Content Operations · Information Architecture · Taxonomy</p>
+  <h1>Rebuilding the Content Foundation for Seminary Co-op &amp; 57th Street Books</h1>
+  <p class="subtitle">A content inventory, taxonomy development, and IA redesign that reduced a 344-page site to 57 pages (an 83% decrease) while improving content findability across the board.</p>
+  <div class="meta-row">
+    <span class="tag">Content Inventory &amp; Audit</span>
+    <span class="tag">Taxonomy Development</span>
+    <span class="tag">IA Testing</span>
+    <span class="tag">Controlled Vocabulary</span>
+    <span class="tag">Findability Research</span>
+  </div>
+</header>
+
+<main>
+
+  <div class="stat-strip">
+    <div class="stat">
+      <div class="stat-number">83%</div>
+      <div class="stat-label">Reduction in navigation pages</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">4</div>
+      <div class="stat-label">Rounds of taxonomy testing</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">73</div>
+      <div class="stat-label">Research participants</div>
+    </div>
+  </div>
+
+  <!-- BACKGROUND -->
+  <section>
+    <h2>Background &amp; Problem</h2>
+    <p>Seminary Co-op and 57th Street Books are two independent, nonprofit bookstores in Chicago's Hyde Park neighborhood. When the pandemic forced both stores to close their physical locations, they became entirely dependent on their ecommerce website, a site that had never been optimized for digital browsing.</p>
+    <p>A content inventory revealed the extent of the problem: the site contained <strong>344 navigation pages</strong>, 85% of which belonged to the "On Our Shelves" ecommerce section alone. The Food &amp; Beverage section, for example, had branched into 52 separate pages, including 17 pages for different varieties of ethnic cookbooks. Navigation labels were inconsistent, the ecommerce section was not clearly identified as such, and 22 redundant links had accumulated across the site over time.</p>
+    <p>Users who had relied on the stores' legendary in-person browsing experience were now confronted with an overwhelming, unmaintainable content structure with no clear organizing logic.</p>
+
+    <h3>Core Content Problems Identified</h3>
+    <div class="finding-grid">
+      <div class="finding-card">
+        <div class="label">Scale</div>
+        <p>344 navigation pages, far exceeding what a team could reasonably maintain or a user could navigate.</p>
+      </div>
+      <div class="finding-card">
+        <div class="label">Taxonomy</div>
+        <p>Ecommerce content used an over-granular category structure with inconsistent, untested labels.</p>
+      </div>
+      <div class="finding-card">
+        <div class="label">Redundancy</div>
+        <p>22 duplicate links and multiple pages containing overlapping content with no clear hierarchy.</p>
+      </div>
+      <div class="finding-card">
+        <div class="label">Findability</div>
+        <p>The primary ecommerce section ("On Our Shelves") was not identifiable as such to new users.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section>
+    <h2>Approach</h2>
+    <p>Rather than jumping immediately to redesign, I began with a thorough content inventory to understand the full scope of the existing content structure before making any architectural decisions. This grounded all subsequent taxonomy and IA work in evidence rather than assumption.</p>
+
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">Content Inventory &amp; Analysis</div>
+          <p>Audited all 344 navigation pages, categorizing each by content type, format, and structural role. Identified redundant links, overlapping content, and pages serving only as labels with no actual content.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">Taxonomy Development via Card Sorting</div>
+          <p>Conducted four iterative rounds of hybrid and closed card sorts with 73 participants drawn from UChicago student communities and Hyde Park residents, the site's primary users. Each round refined navigation labels and category structures based on participant agreement data.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">Controlled Vocabulary Refinement</div>
+          <p>Systematically renamed ambiguous or low-agreement labels based on testing data, iterating until participant agreement reached acceptable thresholds. Documented final controlled vocabulary in a revised sitemap.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-title">IA Validation &amp; First-Click Testing</div>
+          <p>Validated the new site architecture through IA testing (7 tasks), then tested page-level content organization and label effectiveness through two rounds of first-click testing (12 tasks/screens per round).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAXONOMY ITERATION -->
+  <section>
+    <h2>Taxonomy Development in Detail</h2>
+    <p>The card sorting process was iterative by design. After each round, I analyzed participant agreement data and revised underperforming labels before the next round, functioning as a controlled vocabulary development cycle rather than a one-time sorting exercise.</p>
+
+    <table class="iteration-table">
+      <thead>
+        <tr>
+          <th>Round</th>
+          <th>Focus</th>
+          <th>Key Label Changes</th>
+          <th>Outcome</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Round 1</td>
+          <td>Top-level navigation categories</td>
+          <td>
+            <span class="strike">Support Us</span><span class="arrow">→</span>Get Involved<br>
+            <span class="strike">Join Us</span><span class="arrow">→</span>Join The Co-Op<br>
+            <span class="strike">Event Proposals</span><span class="arrow">→</span>Propose an Event
+          </td>
+          <td>Identified 3 labels with agreement below 65%; renamed before Round 2</td>
+        </tr>
+        <tr>
+          <td>Round 2</td>
+          <td>Re-test renamed top-level labels</td>
+          <td>In-Store &amp; Online Order Info moved to Shop (54% agreement)</td>
+          <td>"Join the Co-Op" reached 92% agreement; "Propose an Event" reached 71%</td>
+        </tr>
+        <tr>
+          <td>Round 3</td>
+          <td>Second-level ecommerce taxonomy (Books, Children's Books, Coursebooks)</td>
+          <td>
+            <span class="strike">Browse by Age</span><span class="arrow">→</span>Children's Books by Age<br>
+            <span class="strike">The Front Table Books</span><span class="arrow">→</span>Front Table Recommendations<br>
+            <span class="strike">UChicago Faculty Publications</span><span class="arrow">→</span>Books by UChicago Faculty
+          </td>
+          <td>Resolved ambiguity in 4 sub-category labels; "Front Table Books" had 81% agreement but comprehension issues</td>
+        </tr>
+        <tr>
+          <td>Round 4</td>
+          <td>Validate revised ecommerce labels</td>
+          <td>"Child Development" left ambiguous (50/50 split Books vs. Children's Books), resolved through IA placement testing</td>
+          <td>"Children's Books by Age" reached 100% agreement; "Front Table Recommendations" reached 90%</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- IA VALIDATION -->
+  <section>
+    <h2>Validation: IA &amp; First-Click Testing</h2>
+    <p>With a revised sitemap and controlled vocabulary in place, I validated the new architecture through two distinct phases of testing.</p>
+
+    <h3>Information Architecture Testing</h3>
+    <p>Seven key navigation tasks were tested to validate the proposed sitemap. Five of seven tasks achieved a 100% success rate. The two tasks with 89% success rates (finding a textbook and finding a UChicago Faculty Publication) revealed that certain high-value content categories needed greater visual prominence in the page design, not further taxonomy changes. This distinction between an IA problem and a presentation problem was a key finding.</p>
+
+    <h3>First-Click Testing (Two Rounds)</h3>
+    <p>Wireframes representing the new page-level content organization were tested across 12 tasks. Round 1 revealed two low-performing scenarios: finding a specific book (50% success) and finding a textbook via a secondary path (17% success). Analysis showed users weren't recognizing the search bar as a text input field, and were confused by the label "Instructor Coursebook Ordering."</p>
+    <p>Revisions between rounds included redesigning the search bar, renaming "Instructor Coursebook Ordering" to "For Instructors," and renaming "Coursebook Lookup" to "Find a Textbook." Round 2 results showed marked improvement: the specific book task improved from 50% to 89% success, and the textbook scenario improved from 17% to 56%.</p>
+  </section>
+
+  <!-- OUTCOMES -->
+  <section>
+    <h2>Outcomes</h2>
+    <div class="outcome-block">
+      <h3>Content Architecture Results</h3>
+      <ul class="outcome-list">
+        <li>Total navigation pages reduced from 344 to 57, an <strong>83% decrease</strong> in content scope, creating a maintainable, sustainable content structure</li>
+        <li>Ecommerce section consolidated and repositioned as the primary content destination, with coursebooks integrated rather than siloed</li>
+        <li>Controlled vocabulary documented for all top-level and second-level navigation categories, with participant agreement data as the basis for each label decision</li>
+        <li>Redundant links eliminated and overlapping content consolidated, reducing maintenance burden</li>
+        <li>Mobile navigation redesigned to match the new IA, improving content access on the site's most common device type</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- REFLECTION -->
+  <section>
+    <h2>Reflection</h2>
+    <div class="reflection">
+      The most important methodological lesson from this project was the value of separating content architecture problems from presentation problems. When IA testing revealed that users struggled to find textbooks, the temptation was to restructure the taxonomy further. But the data showed users were navigating to the right area, they just weren't clicking the right element. The fix was visual design, not content reorganization. Maintaining that distinction kept the taxonomy clean and avoided over-engineering the content structure to compensate for a presentation gap.
+    </div>
+    <p style="margin-top: 1.25rem;">A second lesson: card sorting is most useful when treated as an iterative vocabulary tool rather than a one-time exercise. Running four rounds, with deliberate label revisions between each, produced a significantly stronger controlled vocabulary than a single round would have. The 100% agreement on "Children's Books by Age" in Round 4 versus the 55% agreement on "Browse by Age" in Round 3 illustrates the value of that iteration.</p>
+  </section>
+
+</main>
+</body>
+</html>

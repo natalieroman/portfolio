@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CaeNDR Phenotype Database Taxonomy & Metadata Case Study</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #7c7c7c;
+    --rule: #96928a;
+    --accent: #2a5c8b;
+    --bg: #faf8f5;
+    --card: #fff;
+    --tag-bg: #ede9e0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    font-size: 17px;
+  }
+
+  header {
+    border-bottom: 1px solid var(--rule);
+    padding: 3.5rem 2rem 3rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+  }
+
+  h1 {
+    font-family: "Literata", serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    letter-spacing: -3px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 620px;
+    margin-bottom: 2rem;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tag {
+    background: var(--tag-bg);
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 0.35rem 0.75rem;
+    border-radius: 2px;
+  }
+
+  main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2rem 5rem;
+  }
+
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin: 3rem 0;
+  }
+
+  .stat {
+    background: var(--card);
+    padding: 1.5rem 1rem;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: "Literata", serif;
+    font-size: 2.2rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  section { margin-top: 3.5rem; }
+
+  h2 {
+    font-family: "Literata", serif;
+    font-size: 1.55rem;
+    letter-spacing: -1px;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  h3 {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin: 2rem 0 0.6rem;
+  }
+
+  p { margin-bottom: 1rem; color: #2d2d2d; }
+  p:last-child { margin-bottom: 0; }
+
+  .finding-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .finding-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    padding: 1.25rem 1.4rem;
+  }
+
+  .finding-card .label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .finding-card p { font-size: 0.95rem; margin: 0; }
+
+  /* Code-style trait names */
+  .trait-examples {
+    background: #1e2a38;
+    color: #a8c4de;
+    padding: 1.25rem 1.5rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    line-height: 2;
+    margin: 1.25rem 0;
+    border-radius: 2px;
+  }
+
+  .trait-examples .comment {
+    color: #4a6a88;
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+
+  .trait-examples .opaque { color: #e07a5f; }
+  .trait-examples .generic { color: #f2cc60; }
+  .trait-examples .descriptive { color: #81b29a; }
+
+  /* Process steps */
+  .process-steps { margin-top: 1.25rem; counter-reset: step; }
+
+  .step {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-num {
+    font-family: "Literata", serif;
+    font-size: 1.5rem;
+    color: var(--rule);
+    line-height: 1.3;
+    font-style: italic;
+  }
+
+  .step-body .step-title {
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin-bottom: 0.35rem;
+    color: var(--ink);
+  }
+
+  .step-body p { font-size: 0.95rem; color: var(--muted); margin: 0; }
+
+  /* Taxonomy comparison */
+  .taxonomy-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .taxonomy-col {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    padding: 1.25rem 1.4rem;
+  }
+
+  .taxonomy-col .col-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--muted);
+  }
+
+  .taxonomy-col ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .taxonomy-col li {
+    font-size: 0.88rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid var(--tag-bg);
+    color: #2d2d2d;
+  }
+
+  .taxonomy-col li:last-child { border-bottom: none; }
+
+  .taxonomy-col li::before {
+    content: "—";
+    color: var(--rule);
+    margin-right: 0.5rem;
+  }
+
+  /* Metadata schema */
+  .schema-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.25rem;
+    font-size: 0.88rem;
+  }
+
+  .schema-table th {
+    text-align: left;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    border-bottom: 1px solid var(--rule);
+    padding: 0.5rem 0.75rem 0.6rem;
+  }
+
+  .schema-table td {
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--tag-bg);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .schema-table tr:last-child td { border-bottom: none; }
+
+  .schema-table td:first-child {
+    font-family: 'Courier New', monospace;
+    font-size: 0.82rem;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 0.15rem 0.45rem;
+    border-radius: 2px;
+  }
+
+  .badge-required { background: #e8f0f8; color: var(--accent); }
+  .badge-optional { background: var(--tag-bg); color: var(--muted); }
+  .badge-auto { background: #f0f8f0; color: #4a7c59; }
+
+  /* Outcome block */
+  .outcome-block {
+    background: var(--ink);
+    color: #f0ece3;
+    padding: 2.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .outcome-block h3 { color: #7aabcc; margin-top: 0; }
+
+  .outcome-list { list-style: none; margin: 1rem 0 0; padding: 0; }
+
+  .outcome-list li {
+    font-size: 0.95rem;
+    color: #ccc8bf;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #333;
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+
+  .outcome-list li:last-child { border-bottom: none; }
+  .outcome-list li::before { content: "→"; color: #7aabcc; flex-shrink: 0; }
+
+  /* Callout */
+  .callout {
+    background: #eef4fa;
+    border-left: 3px solid var(--accent);
+    padding: 1.25rem 1.5rem;
+    margin: 1.25rem 0;
+    font-size: 0.95rem;
+    color: #2d2d2d;
+  }
+
+  .callout strong { color: var(--accent); }
+
+  /* Reflection */
+  .reflection {
+    background: var(--card);
+    border-left: 3px solid var(--accent);
+    padding: 1.5rem 1.75rem;
+    margin-top: 1.25rem;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 600px) {
+    .finding-grid, .taxonomy-compare { grid-template-columns: 1fr; }
+    .stat-strip { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Taxonomy Development · Metadata Design · Content Strategy</p>
+  <h1>Designing a Scientific Taxonomy for the CaeNDR Phenotype Database</h1>
+  <p class="subtitle">When an NSF-funded genetics research platform needed to make thousands of user-submitted scientific traits browsable and discoverable, the challenge wasn't the data, it was the absence of any shared vocabulary to describe it.</p>
+  <div class="meta-row">
+    <span class="tag">Content Audit</span>
+    <span class="tag">Free-Listing Research</span>
+    <span class="tag">Card Sorting</span>
+    <span class="tag">Taxonomy Development</span>
+    <span class="tag">Metadata Schema Design</span>
+    <span class="tag">SME Collaboration</span>
+  </div>
+</header>
+
+<main>
+
+  <div class="stat-strip">
+    <div class="stat">
+      <div class="stat-number">380</div>
+      <div class="stat-label">Existing traits audited</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">8</div>
+      <div class="stat-label">Free-listing participants</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">2</div>
+      <div class="stat-label">Rounds of card sorting</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">18</div>
+      <div class="stat-label">Metadata fields defined</div>
+    </div>
+  </div>
+
+  <!-- BACKGROUND -->
+  <section>
+    <h2>Background</h2>
+    <p>CaeNDR (the <em>Caenorhabditis</em> Natural Diversity Resource) is an NSF-funded research platform serving over 1,000 geneticists worldwide who study <em>C. elegans</em> nematodes. As part of a larger platform redesign, the team wanted to build a new feature: a public phenotype database that would allow researchers to deposit their own trait data, compare traits across labs, and surface correlations between them.</p>
+    <p>This was Phase 2 of an ongoing CaeNDR engagement. Phase 1 covered the full platform redesign: information architecture, visual design, accessibility compliance, and frontend development. The phenotype database was a new feature to be built on that foundation.</p>
+    <p>Dr. Erik Andersen, the platform's principal investigator, initially assumed the database would be straightforward to build. CaeNDR already had a GWAS (genome-wide association study) mapping tool, and researchers had been uploading trait data to that tool for years. His thinking: take those existing submissions, put them in a database, and let users explore them.</p>
+    <p>A content audit of those submissions told a different story.</p>
+  </section>
+
+  <!-- THE PROBLEM -->
+  <section>
+    <h2>The Problem: Unstructured Data at Scale</h2>
+    <p>The GWAS tool had collected 380 trait submissions from 62 different researchers and labs worldwide. An audit of those submissions revealed that the data was deeply inconsistent, not because researchers were being careless, but because no submission standards had ever existed. Each lab named traits according to their own internal conventions.</p>
+
+    <div class="trait-examples">
+      <span class="comment">// Opaque lab-internal codes</span>
+      <span class="opaque">sub4mil_MIPSlope &nbsp;&nbsp; DR_Slope &nbsp;&nbsp; ALDR_Delta_2 &nbsp;&nbsp; Rep6_Q1GarterSlope</span>
+      <span class="comment" style="margin-top:0.75rem;">// Generic placeholder names</span>
+      <span class="generic">trait &nbsp;&nbsp; slope &nbsp;&nbsp; delta &nbsp;&nbsp; avg_auc &nbsp;&nbsp; x</span>
+      <span class="comment" style="margin-top:0.75rem;">// Mass spectometry compound codes</span>
+      <span class="opaque">mz450 &nbsp;&nbsp; mz450-1 &nbsp;&nbsp; mz450-2 &nbsp;&nbsp; b393</span>
+    </div>
+
+    <p>Beyond naming, the audit uncovered additional data quality problems: 100 of 380 submissions (26%) had errored out during processing, 59 entries had no owner attribution at all, and no consistent metadata existed across submissions: no descriptions, no units of measurement, no categorization.</p>
+
+    <div class="finding-grid">
+      <div class="finding-card">
+        <div class="label">Naming Inconsistency</div>
+        <p>No two labs used the same naming conventions. Some used gene names, some used test parameters, some used compound codes, some used placeholder text.</p>
+      </div>
+      <div class="finding-card">
+        <div class="label">Missing Metadata</div>
+        <p>Most submissions lacked descriptions, units of measurement, or any contextual information that would make them intelligible to researchers outside the submitting lab.</p>
+      </div>
+      <div class="finding-card">
+        <div class="label">No Taxonomy</div>
+        <p>There was no category system to allow users to browse or filter by research area, meaning discoverability would depend entirely on knowing what to search for.</p>
+      </div>
+      <div class="finding-card">
+        <div class="label">Data Quality</div>
+        <p>26% of submissions had processing errors, and nearly 60 entries had unknown owners, suggesting systemic data integrity issues beyond just naming.</p>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:1.5rem;">
+      <strong>The core insight:</strong> Researchers will always create their own trait names; that's a constraint of scientific practice, not a design problem. The real challenge was building a category system that would make those lab-specific names navigable and discoverable to the broader research community.
+    </div>
+
+    <p>Presenting these audit findings to Dr. Andersen was a turning point. He had initially been skeptical that a formal research and taxonomy development process was necessary. Seeing the actual naming patterns in his own users' data changed his position, and cleared the path for the information architecture work that followed.</p>
+  </section>
+
+  <!-- APPROACH -->
+  <section>
+    <h2>Research Approach</h2>
+    <p>Developing a taxonomy for a specialized scientific domain without domain expertise required a layered approach: start with existing scholarly work, validate with real users, and iterate with the primary stakeholder.</p>
+
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <div class="step-title">Content Audit</div>
+          <p>Audited all 380 existing GWAS tool submissions, cataloguing trait names, descriptions, owners, and status. This established the evidence base for the project and secured stakeholder alignment on the need for taxonomy work.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <div class="step-title">Desk Research: Existing Ontologies</div>
+          <p>Reviewed existing scientific literature on <em>C. elegans</em> phenotype classification, including a peer-reviewed article on phenotype ontologies (<em>BMC Bioinformatics</em>, 12:32). This provided a scholarly framework to anchor the first round of category testing, compensating for limited personal domain knowledge.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <div class="step-title">Free-Listing Exercise (8 Participants)</div>
+          <p>Asked eight active <em>C. elegans</em> researchers to freely list the categories they would use to describe their own traits. This produced both candidate taxonomy terms and important structural feedback, including a suggestion to adopt a hierarchical tagging approach rather than single-category assignment, which directly shaped the multi-category metadata design.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <div class="step-title">Round 1 Card Sort (5 Participants, 57 Cards)</div>
+          <p>Tested six high-level categories derived from the ontology literature (Ecology, Sequence-based genomic traits, Gene-by-environment, Physiology, Development, and Behavior) against researcher-generated trait terms from the free-listing exercise.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <div class="step-title">Stakeholder Review &amp; Category Revision</div>
+          <p>Shared Round 1 results with Dr. Andersen. His review prompted a significant revision: while the ontology-derived categories provided a useful starting framework, he felt they didn't adequately reflect how researchers in his community described their work. Round 2 used a revised set of 10 categories developed collaboratively with Dr. Andersen.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <div class="step-body">
+          <div class="step-title">Round 2 Card Sort (5 Participants, 69 Cards)</div>
+          <p>Re-tested with Erik's revised category set. Cards that the majority of participants placed in an "I don't know what this means" bucket were identified as too specific for the shared taxonomy and dropped from the final category system.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">7</div>
+        <div class="step-body">
+          <div class="step-title">Metadata Schema &amp; Submission Form Design</div>
+          <p>Used the validated taxonomy and research findings to design an 18-field metadata schema and a structured trait submission form - content standards that would govern all new data entering the database.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAXONOMY -->
+  <section>
+    <h2>Taxonomy Development in Detail</h2>
+    <p>The most significant decision in the taxonomy process was recognizing when the scholarly starting point needed to give way to practitioner knowledge. Round 1's categories were grounded in ontology literature, which gave the work credibility and a defensible foundation, but researchers indicated these categories felt abstract relative to how they actually describe their work.</p>
+
+    <div class="taxonomy-compare">
+      <div class="taxonomy-col">
+        <div class="col-label">Round 1: Ontology-derived (6 categories)</div>
+        <ul>
+          <li>Ecology</li>
+          <li>Sequence-based genomic traits</li>
+          <li>Gene-by-environment</li>
+          <li>Physiology</li>
+          <li>Development</li>
+          <li>Behavior</li>
+        </ul>
+      </div>
+      <div class="taxonomy-col">
+        <div class="col-label">Round 2: Practitioner-refined (9 final categories)</div>
+        <ul>
+          <li>Growth · Physiology</li>
+          <li>Morphology · Development · Lineage · Cell type</li>
+          <li>Behavior</li>
+          <li>Molecular</li>
+          <li>Stress Response</li>
+          <li>Drug · Compound · Condition · Treatment</li>
+          <li>Ecology</li>
+          <li>Genomics</li>
+          <li>Reproduction</li>
+        </ul>
+      </div>
+    </div>
+
+    <p style="margin-top:1.25rem;">Round 2 testing also included an explicit "I don't know what this means" option. Four cards (<em>Bagging</em>, <em>Plastic traits</em>, <em>Primary VPC</em>, and <em>Dauer</em>) were placed in this bucket by the majority of participants. These terms were highly meaningful within specific research contexts but not legible to the broader community. They were excluded from the final taxonomy, which confirmed that the category system needed to reflect shared vocabulary, not the most specialized terminology any single lab might use.</p>
+
+    <p>One structural insight from the free-listing exercise had a direct impact on the metadata design: one participant explicitly recommended a hierarchical or multi-tag approach, citing GO terms and Wormbase phenotypic categories as models. This aligned with what the card sorting data suggested: many traits genuinely belonged to more than one category. The final metadata schema allowed up to three category assignments per trait, enabling more nuanced and accurate classification without forcing false single-category choices.</p>
+  </section>
+
+  <!-- METADATA SCHEMA -->
+  <section>
+    <h2>Metadata Schema Design</h2>
+    <p>With the taxonomy validated, the next challenge was defining what metadata each trait submission needed to be useful to other researchers. This required negotiating between comprehensiveness (what would make the data most valuable) and feasibility (what researchers could realistically provide at submission time).</p>
+    <p>The resulting 18-field schema was developed collaboratively with Dr. Andersen, with each field categorized by source and necessity.</p>
+
+    <table class="schema-table">
+      <thead>
+        <tr>
+          <th>Field</th>
+          <th>Purpose</th>
+          <th>Source</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Trait_Name_UserVersion</td>
+          <td>The lab's internal name for the trait, preserved as submitted</td>
+          <td><span class="badge badge-required">User</span></td>
+        </tr>
+        <tr>
+          <td>Trait_Name_CaeNDR</td>
+          <td>A CaeNDR-standardized display name, enabling consistent cross-lab browsing</td>
+          <td><span class="badge badge-required">CaeNDR</span></td>
+        </tr>
+        <tr>
+          <td>Short_Description</td>
+          <td>At-a-glance summary of the trait for users scanning the database</td>
+          <td><span class="badge badge-required">User</span></td>
+        </tr>
+        <tr>
+          <td>Long_Description</td>
+          <td>Full methodological context: how the trait was measured and what it represents</td>
+          <td><span class="badge badge-required">User</span></td>
+        </tr>
+        <tr>
+          <td>Source_Lab / Institution</td>
+          <td>3-digit lab code and institution, enabling attribution and contact</td>
+          <td><span class="badge badge-required">User</span></td>
+        </tr>
+        <tr>
+          <td>Category 1–3</td>
+          <td>Up to three taxonomy categories from the validated controlled vocabulary</td>
+          <td><span class="badge badge-required">User</span></td>
+        </tr>
+        <tr>
+          <td>ValueUnit_Label</td>
+          <td>Unit of measurement (e.g., µm, seconds): enabling quantitative comparison</td>
+          <td><span class="badge badge-required">User</span></td>
+        </tr>
+        <tr>
+          <td>Protocol</td>
+          <td>Link to protocols.io or publication documenting the measurement method</td>
+          <td><span class="badge badge-optional">Optional</span></td>
+        </tr>
+        <tr>
+          <td>Publication</td>
+          <td>Link to any paper where the trait has been published</td>
+          <td><span class="badge badge-optional">Optional</span></td>
+        </tr>
+        <tr>
+          <td>Upload_Date / Last_Updated</td>
+          <td>Automatically tracked provenance data</td>
+          <td><span class="badge badge-auto">Auto</span></td>
+        </tr>
+        <tr>
+          <td>Approval_Status</td>
+          <td>Flags whether a trait has been reviewed and approved for public display</td>
+          <td><span class="badge badge-required">CaeNDR</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:1.25rem;">A key design decision was maintaining both a user-version trait name and a CaeNDR-standardized name. This preserved researchers' existing naming conventions, which often carried important technical meaning, while giving CaeNDR a consistent, browsable display layer that didn't depend on decoding lab-specific codes. The metadata template was then used by Dr. Andersen's team to seed the initial database, ensuring a critical mass of well-described traits was available before the platform opened to external submissions.</p>
+  </section>
+
+  <!-- OUTCOME -->
+  <section>
+    <h2>Outcome</h2>
+    <div class="outcome-block">
+      <h3>Deliverables &amp; Impact</h3>
+      <ul class="outcome-list">
+        <li>A validated 9-category taxonomy for <em>C. elegans</em> phenotype traits, grounded in both ontology literature and practitioner feedback, now live at caendr.org/tools/phenotype-database</li>
+        <li>An 18-field metadata schema defining content standards for all trait submissions to the CaeNDR phenotype database</li>
+        <li>A structured trait submission form enforcing those standards at the point of data entry, replacing the unconstrained GWAS upload workflow that produced the inconsistent audit data</li>
+        <li>A metadata template used by Dr. Andersen's team to populate the initial database with well-described, properly categorized traits, creating a quality baseline for the platform</li>
+        <li>A multi-category tagging design (up to 3 categories per trait) enabling accurate classification of traits that span multiple research domains</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- REFLECTION -->
+  <section>
+    <h2>Reflection</h2>
+    <div class="reflection">
+      The most useful thing I did on this project was the audit before any taxonomy work began. Without concrete evidence of what the existing data actually looked like, the argument for a formal research process would have been much harder to make, and easier to deprioritize. The audit transformed a theoretical concern about data quality into a visible, specific problem that the principal investigator could see for himself. The research work that followed was possible because the audit created alignment first.
+    </div>
+    <p style="margin-top:1.25rem;">The two-round card sorting structure, starting with ontology-derived categories and revising based on stakeholder input, reflects a tension that comes up frequently in specialized domain taxonomy work. Scholarly frameworks provide a legitimate starting point and signal rigor, but they can diverge meaningfully from how practitioners actually organize their work. Building in a formal revision point between rounds, rather than treating Round 1 as definitive, made space for that expert input without abandoning the research-grounded foundation.</p>
+    <p>The decision to drop four terms from the final taxonomy, including "Dauer," a well-known term in nematode biology but not universally legible across the broader research community, reinforced an important principle: a shared taxonomy serves all users, not just the most specialized ones. The goal was not to capture every term in the domain, but to create a category system that any researcher encountering the database for the first time could navigate with confidence.</p>
+  </section>
+
+</main>
+</body>
+</html>

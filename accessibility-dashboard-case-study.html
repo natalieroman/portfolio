@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northwestern Accessibility Dashboard Case Study</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Literata:ital,opsz,wght@0,7..72,200..900;1,7..72,200..900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --muted: #7c7c7c;
+    --rule: #96928a;
+    --accent: #4a3d7a;
+    --bg: #faf8f5;
+    --card: #fff;
+    --tag-bg: #ede9e0;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "IBM Plex Sans", sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    font-size: 17px;
+  }
+
+  header {
+    border-bottom: 1px solid var(--rule);
+    padding: 3.5rem 2rem 3rem;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1.2rem;
+  }
+
+  h1 {
+    display: block;
+    font-family: "Literata", serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    letter-spacing: -3px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 1.2rem;
+  }
+
+  .subtitle {
+    font-size: 1.1rem;
+    color: var(--muted);
+    max-width: 620px;
+    margin-bottom: 2rem;
+  }
+
+  .meta-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+  .tag {
+    background: var(--tag-bg);
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 0.35rem 0.75rem;
+    border-radius: 2px;
+  }
+
+  main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 2rem 5rem;
+  }
+
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin: 3rem 0;
+  }
+
+  .stat {
+    background: var(--card);
+    padding: 1.5rem 1rem;
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: "Literata", serif;
+    font-size: 2.2rem;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  section { margin-top: 3.5rem; }
+
+  h2 {
+    font-family: "Literata", serif;
+    font-size: 1.55rem;
+    letter-spacing: -1px;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  h3 {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 500;
+    margin: 2rem 0 0.6rem;
+  }
+
+  p { margin-bottom: 1rem; color: #2d2d2d; }
+  p:last-child { margin-bottom: 0; }
+
+  .finding-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .finding-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    padding: 1.25rem 1.4rem;
+  }
+
+  .finding-card .label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+
+  .finding-card p { font-size: 0.95rem; margin: 0; }
+
+  /* Process steps */
+  .process-steps { margin-top: 1.25rem; }
+
+  .step {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    gap: 1rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .step:last-child { border-bottom: none; }
+
+  .step-num {
+    font-family: "Literata", serif;
+    font-size: 1.5rem;
+    color: var(--rule);
+    line-height: 1.3;
+    font-style: italic;
+  }
+
+  .step-body .step-title {
+    font-weight: 500;
+    font-size: 0.95rem;
+    margin-bottom: 0.35rem;
+    color: var(--ink);
+  }
+
+  .step-body p { font-size: 0.95rem; color: var(--muted); margin: 0; }
+
+  /* Data schema table */
+  .schema-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.25rem;
+    font-size: 0.88rem;
+  }
+
+  .schema-table th {
+    text-align: left;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 500;
+    border-bottom: 1px solid var(--rule);
+    padding: 0.5rem 0.75rem 0.6rem;
+  }
+
+  .schema-table td {
+    padding: 0.65rem 0.75rem;
+    border-bottom: 1px solid var(--tag-bg);
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .schema-table tr:last-child td { border-bottom: none; }
+
+  .schema-table td:first-child {
+    font-family: 'Courier New', monospace;
+    font-size: 0.82rem;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /* Dashboard anatomy */
+  .anatomy-list {
+    list-style: none;
+    margin: 1.25rem 0 0;
+    padding: 0;
+  }
+
+  .anatomy-list li {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--tag-bg);
+    font-size: 0.95rem;
+    align-items: baseline;
+  }
+
+  .anatomy-list li:last-child { border-bottom: none; }
+
+  .anatomy-list li .num {
+    font-family: "Literata", serif;
+    color: var(--accent);
+    font-size: 1rem;
+    font-style: italic;
+  }
+
+  .anatomy-list li .body strong {
+    display: block;
+    font-weight: 500;
+    color: var(--ink);
+    font-size: 0.88rem;
+  }
+
+  .anatomy-list li .body span {
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  /* Quote block */
+  .quote-block {
+    background: var(--card);
+    border-left: 3px solid var(--accent);
+    padding: 1.25rem 1.75rem;
+    margin: 1.25rem 0;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  /* Callout */
+  .callout {
+    background: #f0ecf8;
+    border-left: 3px solid var(--accent);
+    padding: 1.25rem 1.5rem;
+    margin: 1.25rem 0;
+    font-size: 0.95rem;
+    color: #2d2d2d;
+  }
+
+  .callout strong { color: var(--accent); }
+
+  /* Comparison */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+
+  .compare-col {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    padding: 1.25rem 1.4rem;
+  }
+
+  .compare-col .col-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--muted);
+  }
+
+  .compare-col ul { list-style: none; padding: 0; margin: 0; }
+
+  .compare-col li {
+    font-size: 0.88rem;
+    padding: 0.3rem 0;
+    border-bottom: 1px solid var(--tag-bg);
+    color: #2d2d2d;
+  }
+
+  .compare-col li:last-child { border-bottom: none; }
+  .compare-col li::before { content: "—"; color: var(--rule); margin-right: 0.5rem; }
+
+  /* Outcome block */
+  .outcome-block {
+    background: var(--ink);
+    color: #f0ece3;
+    padding: 2.5rem;
+    margin-top: 1.25rem;
+  }
+
+  .outcome-block h3 { color: #b8a8d4; margin-top: 0; }
+
+  .outcome-list { list-style: none; margin: 1rem 0 0; padding: 0; }
+
+  .outcome-list li {
+    font-size: 0.95rem;
+    color: #ccc8bf;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #333;
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+
+  .outcome-list li:last-child { border-bottom: none; }
+  .outcome-list li::before { content: "→"; color: #b8a8d4; flex-shrink: 0; }
+
+  .reflection {
+    background: var(--card);
+    border-left: 3px solid var(--accent);
+    padding: 1.5rem 1.75rem;
+    margin-top: 1.25rem;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 600px) {
+    .finding-grid, .compare-grid { grid-template-columns: 1fr; }
+    .stat-strip { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="eyebrow">Data Architecture · Content Strategy · Dashboard Design</p>
+  <h1>Designing an Accessibility Compliance Dashboard for University Administrators</h1>
+  <p class="subtitle">When Northwestern's raw accessibility data was locked inside a tool that required a Canvas LMS login, executives had no way to monitor course compliance. The challenge was deciding what data to surface, how to structure it, and what to leave out.</p>
+  <div class="meta-row">
+    <span class="tag">Competitive Research</span>
+    <span class="tag">Data Audit</span>
+    <span class="tag">Structured Data Design</span>
+    <span class="tag">Content Strategy</span>
+    <span class="tag">Dashboard Design</span>
+    <span class="tag">JSON</span>
+  </div>
+</header>
+
+<main>
+
+  <div class="stat-strip">
+    <div class="stat">
+      <div class="stat-number">2,508</div>
+      <div class="stat-label">Courses in mock dataset</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">2</div>
+      <div class="stat-label">Peer institutions consulted</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">8</div>
+      <div class="stat-label">Weeks to prototype</div>
+    </div>
+    <div class="stat">
+      <div class="stat-number">3</div>
+      <div class="stat-label">Key metrics surfaced</div>
+    </div>
+  </div>
+
+  <!-- BACKGROUND -->
+  <section>
+    <h2>Background</h2>
+    <p>Northwestern University's Teaching and Learning Technologies team uses Pope Tech, an accessibility auditing platform integrated into the Canvas LMS, to track course-level compliance with WCAG and ADA Section 508 standards. Pope Tech generates detailed reports, but accessing them requires a Canvas login, and interpreting them requires comfort with multi-sheet spreadsheet exports across departments.</p>
+    <p>The director of Teaching and Learning Technologies identified a gap: university deans and senior administrators had no easy way to monitor accessibility compliance across their schools. The Pope Tech data existed, but it wasn't accessible to the people with the organizational authority to act on it.</p>
+    <p>The goal was to build a school-specific, login-free executive dashboard that could be shared with deans, giving them an at-a-glance view of their school's compliance without requiring Canvas access or data analysis skills. Different deans would see different dashboards: the Weinberg College of Arts and Sciences dean would see Weinberg data, the McCormick School of Engineering dean would see McCormick data, and so on.</p>
+  </section>
+
+  <!-- COMPETITIVE RESEARCH -->
+  <section>
+    <h2>Competitive Research: Learning from Peer Institutions</h2>
+    <p>Before touching the data, I reached out to peer institutions that had completed similar projects. I was able to schedule working meetings with the project teams at the University of Cincinnati and Michigan State University to learn from their process, their technical decisions, and, critically, how their administrators had actually responded to the dashboards they built.</p>
+
+    <h3>Key Takeaways from the University of Cincinnati</h3>
+    <p>Cincinnati's Digital Accessibility Gateway was born out of the same core problem: a need for clearer communication with leadership about compliance. Their experience shaped several decisions in the Northwestern project:</p>
+
+    <div class="finding-grid">
+      <div class="finding-card">
+        <div class="label">Aggregate, don't granularize</div>
+        <p>Cincinnati used an overall accessibility score from their tool. Their deans responded well to a single number rather than multiple error-type breakdowns, consistent with the principle of giving administrators just enough to act on.</p>
+      </div>
+      <div class="finding-card">
+        <div class="label">Design for action, not reporting</div>
+        <p>Their team's guiding question was: "What action do we want the user to take based on the numbers?" They found that providing names and email contacts for the most non-compliant courses was more useful than summarizing compliance in the abstract.</p>
+      </div>
+      <div class="finding-card">
+        <div class="label">Comparing courses is harder than it looks</div>
+        <p>A 2-page course is not equivalent to a 100-page course. Cincinnati specifically flagged this as a design challenge: absolute error counts are misleading without normalization. Average errors per course was the more honest metric.</p>
+      </div>
+      <div class="finding-card">
+        <div class="label">Less data, clearer path</div>
+        <p>Their principle was to show only what is necessary, but with an easy way to request more. Resisting the urge to surface every available metric was a deliberate, validated content decision, not a limitation.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:1.25rem;">One insight from the Northwestern team's post-meeting discussion was also worth noting: Cincinnati had faced legal action related to accessibility, which provided context for why their dashboard was built with urgency. Their data model (an overall percentage score from their tool) was actually seen as harder to act on than Northwestern's raw error counts, because "getting rid of issues" is a more concrete call to action than "working toward 100%."</p>
+
+    <div class="quote-block">
+      "I think it's easier to understand getting rid of issues than working toward 100% accessibility." — Northwestern Accessible Technology Strategy and Operations Lead, reflecting on Cincinnati's approach
+    </div>
+  </section>
+
+  <!-- DATA WORK -->
+  <section>
+    <h2>Auditing the Data &amp; Designing the Dataset</h2>
+    <p>With the competitive research complete, the next phase was understanding what data was actually available and what it would take to make it usable for the dashboard.</p>
+
+    <h3>Auditing the Pope Tech Reports</h3>
+    <p>I reviewed the Pope Tech reporting exports to inventory available data fields. Pope Tech captures course-level accessibility metrics across several issue categories:</p>
+
+    <table class="schema-table">
+      <thead>
+        <tr>
+          <th>Field</th>
+          <th>What it captures</th>
+          <th>Dashboard decision</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>errors</td>
+          <td>Definite WCAG violations requiring remediation</td>
+          <td>Surfaced; the primary compliance signal</td>
+        </tr>
+        <tr>
+          <td>error_density</td>
+          <td>Errors as a ratio of content blocks scanned</td>
+          <td>Used to calculate average errors per course</td>
+        </tr>
+        <tr>
+          <td>alerts</td>
+          <td>Potential issues flagged for review</td>
+          <td>Excluded; too granular for executive view</td>
+        </tr>
+        <tr>
+          <td>contrast</td>
+          <td>Color contrast failures</td>
+          <td>Excluded; folded into aggregate error count</td>
+        </tr>
+        <tr>
+          <td>structural</td>
+          <td>Heading, list, and document structure issues</td>
+          <td>Excluded; folded into aggregate error count</td>
+        </tr>
+        <tr>
+          <td>aria</td>
+          <td>ARIA attribute and landmark issues</td>
+          <td>Excluded; folded into aggregate error count</td>
+        </tr>
+        <tr>
+          <td>documents_and_videos</td>
+          <td>Count of media requiring review</td>
+          <td>Excluded; not actionable at executive level</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="margin-top:1.25rem;">The decision to aggregate all error types into a single count, rather than surfacing contrast, structural, ARIA, and other categories separately, was directly informed by the Cincinnati and MSU research. For an executive audience, the right question is "how many courses have issues?" not "what kinds of issues do they have?" The latter belongs in the instructor-facing Pope Tech interface, which already exists.</p>
+
+    <h3>The School Linkage Problem</h3>
+    <p>Pope Tech reports data at the course and department level, but not at the school level, and Northwestern's organizational structure maps departments to schools (e.g., Philosophy belongs to Weinberg College of Arts and Sciences, not to a standalone unit). To build school-specific dashboards for individual deans, that mapping had to be added.</p>
+    <p>I worked with the team's database developer to confirm it would be technically feasible to join the Pope Tech data to internal Northwestern data to create that school-level mapping. Once confirmed, I built the mapping into the mock dataset manually, adding a <code>School/Unit</code> field to each course record.</p>
+
+    <h3>Building the Mock Dataset &amp; JSON</h3>
+    <p>With the data fields and school structure defined, I created a mock dataset combining Pope Tech report data with internal school mapping. The dataset covered 2,508 courses across Northwestern's departments and schools, structured to mirror what the production data pipeline would eventually deliver.</p>
+    <p>I then converted the mock dataset to JSON, the format required to power the prototype front-end. Each course record in the JSON contained the fields necessary to drive all dashboard components: filtering by school, sorting by error count, displaying instructor attribution, and rendering the error history chart.</p>
+
+    <div class="callout">
+      <strong>The data design question underlying everything:</strong> What is the minimum dataset that gives a dean everything they need to act, and nothing that distracts from it? Every inclusion and exclusion decision in the JSON schema was an answer to that question.
+    </div>
+  </section>
+
+  <!-- DASHBOARD DESIGN -->
+  <section>
+    <h2>Dashboard Structure &amp; Content Decisions</h2>
+    <p>The dashboard prototype, built for Northwestern's Teaching and Learning Technologies team, is scoped to a single school per view and organized around three core metrics, chosen because they answered the question Cincinnati had identified as central: what should a dean do after looking at this?</p>
+
+    <ul class="anatomy-list">
+      <li>
+        <span class="num">1</span>
+        <div class="body">
+          <strong>Average Errors Per Course</strong>
+          <span>The normalized compliance signal. Using an average rather than a total prevents large schools with many courses from appearing to perform worse than small schools, addressing the comparison problem Cincinnati flagged explicitly.</span>
+        </div>
+      </li>
+      <li>
+        <span class="num">2</span>
+        <div class="body">
+          <strong>Errors Since Last Report</strong>
+          <span>A directional indicator showing whether compliance is improving or declining since the previous reporting period. Provides momentum context that a static snapshot can't offer.</span>
+        </div>
+      </li>
+      <li>
+        <span class="num">3</span>
+        <div class="body">
+          <strong>Percentage of Courses at 100% Compliance</strong>
+          <span>Frames the data positively (how many courses are already fully compliant) giving administrators a sense of the scale of the remaining problem.</span>
+        </div>
+      </li>
+      <li>
+        <span class="num">4</span>
+        <div class="body">
+          <strong>Courses with Most Errors</strong>
+          <span>A ranked list of the top five worst-performing courses with error counts. Directly actionable: a dean can identify which instructors need to be contacted without having to analyze the full course table.</span>
+        </div>
+      </li>
+      <li>
+        <span class="num">5</span>
+        <div class="body">
+          <strong>Errors by Course: Filterable Table</strong>
+          <span>A full sortable, filterable table of all courses in the school, with subaccount (department) filtering and export to CSV or Excel. Bridges the executive summary and the operational detail for administrators who want to dig deeper.</span>
+        </div>
+      </li>
+      <li>
+        <span class="num">6</span>
+        <div class="body">
+          <strong>Error History Chart</strong>
+          <span>A time-series chart overlaying the school's error rate against the university overall, filterable by date range and term. Gives deans a benchmark; not just "how are we doing" but "how are we doing compared to Northwestern as a whole."</span>
+        </div>
+      </li>
+    </ul>
+
+    <h3>What Was Deliberately Left Out</h3>
+    <p>The competitive research validated a principle the Cincinnati team had learned from their pilot with deans: the instinct to surface more data is usually wrong for an executive audience. Several data points available in the Pope Tech reports were consciously excluded from the dashboard:</p>
+
+    <div class="compare-grid">
+      <div class="compare-col">
+        <div class="col-label">Excluded from dashboard</div>
+        <ul>
+          <li>Breakdown by error type (contrast, ARIA, structural)</li>
+          <li>Alert counts (potential issues not yet confirmed violations)</li>
+          <li>Documents and videos counts</li>
+          <li>Raw content blocks scanned</li>
+          <li>Other schools' detailed data</li>
+        </ul>
+      </div>
+      <div class="compare-col">
+        <div class="col-label">Why excluded</div>
+        <ul>
+          <li>Granularity belongs in the instructor-facing tool, not the executive view</li>
+          <li>Alerts require interpretation; executives need confirmed violations</li>
+          <li>Media counts are operational, not compliance-meaningful at a glance</li>
+          <li>Raw counts mislead without normalization</li>
+          <li>Role-based scoping prevents comparison anxiety and privacy concerns</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- OUTCOME -->
+  <section>
+    <h2>Outcome</h2>
+    <div class="outcome-block">
+      <h3>Deliverables</h3>
+      <ul class="outcome-list">
+        <li>A competitive research synthesis drawing on working meetings with the University of Cincinnati and Michigan State University project teams, documenting design decisions, technical approaches, and lessons learned from their executive dashboard implementations</li>
+        <li>A mock dataset of 2,508 Northwestern courses combining Pope Tech accessibility metrics with internal school-level mapping, structured to mirror the production data pipeline and enable prototype development without live system access</li>
+        <li>A JSON data file converted from the mock dataset, powering all dynamic dashboard components in the prototype</li>
+        <li>A functional prototype of the school-specific executive dashboard, demonstrating all six core components with real-structured mock data, filterable by term, subaccount, and date range</li>
+        <li>WordPress development begun for the production implementation before the project was paused</li>
+      </ul>
+    </div>
+    <p style="margin-top:1.25rem;">The project was paused when I was laid off in the middle of the WordPress development phase. The prototype and data architecture were complete; whether the project was subsequently launched by the remaining team is unknown.</p>
+  </section>
+
+  <!-- REFLECTION -->
+  <section>
+    <h2>Reflection</h2>
+    <div class="reflection">
+      The most consequential work on this project wasn't the prototype; it was deciding what not to show. Pope Tech generates rich, multi-dimensional data about course accessibility, and the temptation is to expose as much of it as possible to justify the reporting infrastructure. The competitive research gave us explicit permission to resist that temptation: Cincinnati had done a pilot with actual deans, and the finding was clear. An executive dashboard that shows everything is a dashboard nobody uses.
+    </div>
+    <p style="margin-top:1.25rem;">The data architecture work (auditing the Pope Tech fields, designing the school linkage, building the mock dataset, converting it to JSON) was the phase that made everything downstream possible. A prototype built on poorly structured mock data would have obscured real design problems: edge cases in department naming, courses belonging to multiple subaccounts, the difference between a term with many courses and one with few. Working through those issues at the data design stage, rather than discovering them during development, is where the real information architecture happened.</p>
+    <p>The Cincinnati team's framing stayed with me throughout: "What action do we want the user to take based on the numbers?" It's a content strategy question, not a data question, and it's the right question to ask before deciding what to put in any dashboard, report, or knowledge base.</p>
+  </section>
+
+</main>
+</body>
+</html>
